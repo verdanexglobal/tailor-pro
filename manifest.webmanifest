@@ -1,0 +1,8 @@
+{
+  "name": "Tailor Pro by VERDANEX GLOBAL",
+  "short_name": "Tailor Pro",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f3f6fa",
+  "theme_color": "#0A2A5E"
+}

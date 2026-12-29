@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0A2A5E"><title>Tailor Pro by VERDANEX GLOBAL</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--navy:#0A2A5E;--blue:#1769aa;--green:#249b45;--bg:#f3f6fa;--line:#d7e0e9}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px system-ui;color:#182637}
+header{background:linear-gradient(120deg,var(--navy),#1769aa);color:#fff;padding:14px 16px}
+.head{max-width:1100px;margin:auto;display:flex;align-items:center;gap:12px}
+.logo{width:48px;height:48px;object-fit:contain;background:#fff;border-radius:10px;padding:2px}
+h1{font-size:20px;margin:0}header p{margin:2px 0 0;font-size:12px;color:#e1edff}
+main{max-width:1100px;margin:16px auto;padding:0 12px 40px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+button,.btn{border:0;border-radius:9px;padding:10px 13px;background:var(--blue);color:white;font-weight:650;font-size:14px;cursor:pointer}
+.secondary{background:#e5edf6!important;color:var(--navy)!important}.danger{background:#b52e35!important}
+.card{background:white;border:1px solid var(--line);border-radius:14px;padding:15px;margin-bottom:13px}
+h2{font-size:17px;color:var(--navy);margin:0 0 12px}h3{font-size:14px;color:var(--blue);margin:14px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+label{display:block;color:#5d6c7c;font-size:12px;font-weight:650;margin-bottom:4px}
+input,select{width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;background:white;font:14px system-ui;color:#182637}
+.field{min-width:0}.tabs{display:flex;gap:7px;overflow:auto;margin-bottom:10px}.tabs button{white-space:nowrap}.tabs .active{background:var(--navy)}
+.section{display:none}.section.active{display:block}
+.measure-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 12px}
+.measure{display:flex;align-items:center;gap:7px;border-bottom:1px dotted #dce5ec;padding:5px 0}.measure span{flex:1;font-size:13px}.measure input{width:92px;padding:7px}
+.record{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid var(--line);padding:10px;border-radius:9px;margin-top:8px}.record small{display:block;color:#647587}.actions{display:flex;gap:5px}.actions button{font-size:12px;padding:7px}
+.note{font-size:12px;color:#647587}.pill{display:inline-block;background:#e9f5ed;color:#176c31;padding:3px 8px;border-radius:20px;font-size:11px}
+@media(min-width:720px){.grid{grid-template-columns:repeat(4,1fr)}.measure-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:430px){.card{padding:12px}.measure input{width:82px}}
+@media print{header,.toolbar,.tabs,.actions,#recordsCard,.note{display:none!important}.section{display:block!important}body{background:#fff}}
+</style></head><body>
+<header><div class="head"><img class="logo" src="verdanex-logo.jpg" alt="VERDANEX GLOBAL"><div><h1>TAILOR PRO</h1><p>by VERDANEX GLOBAL · Measure · Manage · Grow</p></div></div></header>
+<main>
+<div class="toolbar"><button id="new">＋ New customer</button><button class="secondary" id="goRecords">Customer records</button><button class="secondary" id="print">Print sheet</button></div>
+<section class="card"><h2>Customer details</h2><div class="grid">
+<div class="field"><label>Customer name</label><input id="name" placeholder="Full name"></div>
+<div class="field"><label>Telephone</label><input id="phone" type="tel" placeholder="Phone number"></div>
+<div class="field"><label>Date</label><input id="date" type="date"></div>
+<div class="field"><label>Currency</label><select id="currency"><option>GHS</option><option>USD</option><option>GBP</option><option>EUR</option><option>NGN</option><option>ZAR</option><option>KES</option><option>CAD</option><option>AUD</option></select></div>
+<div class="field"><label>Charge</label><input id="charge" type="number" min="0" step="0.01"></div>
+<div class="field"><label>Advance</label><input id="advance" type="number" min="0" step="0.01"></div>
+<div class="field"><label>Balance</label><input id="balance" readonly value="0.00"></div>
+<div class="field"><label>Measurement unit</label><select id="unit"><option value="in">Inches (in)</option><option value="cm">Centimetres (cm)</option></select></div>
+</div><p class="note">Choose one unit per customer and use it consistently for all measurements.</p></section>
+<section class="card"><h2>Measurements</h2><div class="tabs"><button class="active" data-tab="ladies">Ladies</button><button data-tab="suit">Men's suit / coat</button><button data-tab="trousers">Trousers / shorts</button><button data-tab="shirt">Shirt / long sleeve</button></div>
+<div class="section active" id="ladies"><h3>DRESS, SKIRT & BLOUSE / KABA & SLIT</h3><div class="measure-grid" id="ladiesFields"></div></div>
+<div class="section" id="suit"><h3>POLITICAL SUIT OR COAT</h3><div class="measure-grid" id="suitFields"></div></div>
+<div class="section" id="trousers"><h3>TROUSERS OR SHORTS</h3><div class="measure-grid" id="trousersFields"></div></div>
+<div class="section" id="shirt"><h3>SHIRT / LONG SLEEVE</h3><div class="measure-grid" id="shirtFields"></div></div></section>
+<div class="toolbar"><button id="save">Save customer</button><button class="secondary" id="clear">Clear form</button></div>
+<section class="card" id="recordsCard"><h2>Customer records <span class="pill" id="count">0 saved</span></h2><input id="search" placeholder="Search customer or phone"><div id="records"></div><p class="note">Records are stored locally in this browser on this device. Export backups regularly.</p><div class="toolbar" style="margin-top:10px"><button class="secondary" id="export">Export backup</button><label class="btn secondary" for="import">Import backup</label><input id="import" type="file" accept="application/json" hidden></div></section>
+</main><script>
+const fields={ladies:["Bust","Waist","Hip","Shoulder","Across Back","Across Chest","Shoulder to Nipple","Nipple to Nipple","Shoulder to Under Bust","Shoulder to Waist","Shoulder to Hip","Blouse Length","Kaba Length","Hip Depth","Skirt Length","Sleeve Length","Slit Length","Around Arm","Dress Length"],suit:["Length","1/2 Back","Sleeve","Around Arm","1/2 Chest","1/2 Natural Waist","Shoulder","Seam","Chest with Sleeve"],trousers:["Waist","Length","Thighs","Bass","Seat","Knee","Flap"],shirt:["Length","Back","Sleeve","Collar","Chest","Around Arm","Cuff"]};
+const $=x=>document.getElementById(x);let current=null;
+for(const [g,names] of Object.entries(fields))for(const n of names){let l=document.createElement("label");l.className="measure";let s=document.createElement("span");s.textContent=n;let i=document.createElement("input");i.placeholder="—";i.dataset.group=g;i.dataset.name=n;l.append(s,i);$(g+"Fields").append(l)}
+const get=()=>JSON.parse(localStorage.getItem("tpRecords")||"[]"),put=a=>{localStorage.setItem("tpRecords",JSON.stringify(a));render()};
+function calc(){$("balance").value=((Number($("charge").value)||0)-(Number($("advance").value)||0)).toFixed(2)}$("charge").oninput=$("advance").oninput=calc;
+function clear(){current=null;["name","phone","charge","advance"].forEach(x=>$(x).value="");$("date").value=new Date().toISOString().slice(0,10);$("currency").value="GHS";$("unit").value="in";document.querySelectorAll("[data-group]").forEach(x=>x.value="");calc();$("save").textContent="Save customer"}
+function collect(){let m={};document.querySelectorAll("[data-group]").forEach(x=>{m[x.dataset.group]??={};m[x.dataset.group][x.dataset.name]=x.value});return{id:current||String(Date.now()),name:$("name").value.trim(),phone:$("phone").value,date:$("date").value,currency:$("currency").value,unit:$("unit").value,charge:$("charge").value,advance:$("advance").value,balance:$("balance").value,measurements:m}}
+$("save").onclick=()=>{let d=collect();if(!d.name){alert("Enter customer name first.");return}let a=get(),i=a.findIndex(x=>x.id===d.id);if(i<0)a.unshift(d);else a[i]=d;put(a);current=d.id;$("save").textContent="Update customer";alert("Record saved on this device.")};
+function openRecord(d){current=d.id;$("name").value=d.name;$("phone").value=d.phone;$("date").value=d.date;$("currency").value=d.currency||"GHS";$("unit").value=d.unit||"in";$("charge").value=d.charge;$("advance").value=d.advance;calc();document.querySelectorAll("[data-group]").forEach(x=>x.value=d.measurements?.[x.dataset.group]?.[x.dataset.name]||"");$("save").textContent="Update customer";window.scrollTo({top:0,behavior:"smooth"})}
+function render(){let q=$("search").value.toLowerCase(),a=get().filter(d=>(d.name+" "+d.phone).toLowerCase().includes(q));$("records").innerHTML="";$("count").textContent=get().length+" saved";if(!a.length){$("records").textContent="No matching customer records.";return}a.forEach(d=>{let r=document.createElement("div");r.className="record";let info=document.createElement("div"),b=document.createElement("b"),sm=document.createElement("small");b.textContent=d.name;sm.textContent=(d.phone||"No phone")+" · "+(d.date||"")+" · "+d.currency+" "+d.balance;info.append(b,sm);let ac=document.createElement("div");ac.className="actions";let e=document.createElement("button");e.textContent="Open";e.onclick=()=>openRecord(d);let del=document.createElement("button");del.textContent="Delete";del.className="danger";del.onclick=()=>{if(confirm("Delete this record?"))put(get().filter(x=>x.id!==d.id))};ac.append(e,del);r.append(info,ac);$("records").append(r)})}
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".section").forEach(x=>x.classList.toggle("active",x.id===b.dataset.tab))});
+$("new").onclick=clear;$("clear").onclick=()=>confirm("Clear current form?")&&clear();$("goRecords").onclick=()=>$("recordsCard").scrollIntoView();$("print").onclick=()=>print();$("search").oninput=render;
+$("export").onclick=()=>{let a=document.createElement("a"),u=URL.createObjectURL(new Blob([JSON.stringify(get(),null,2)],{type:"application/json"}));a.href=u;a.download="tailor-pro-backup.json";a.click();URL.revokeObjectURL(u)};
+$("import").onchange=async e=>{try{let a=JSON.parse(await e.target.files[0].text()),m=new Map(get().map(x=>[x.id,x]));a.forEach(x=>m.set(x.id,x));put([...m.values()]);alert("Backup imported.")}catch{alert("Could not read backup.")}e.target.value=""};clear();render();
+</script></body></html>
