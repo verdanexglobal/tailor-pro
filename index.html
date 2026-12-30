@@ -24,34 +24,36 @@ h2.page-title{font-size:20px;margin:19px 2px 4px;color:var(--navy)}.page-sub{mar
 .listitem{border:1px solid var(--line);border-radius:13px;padding:12px;margin-top:9px}.listitem .rowline{display:flex;align-items:center;justify-content:space-between;gap:8px}.badge{display:inline-block;background:#e5f5f1;color:#08766e;border-radius:30px;padding:4px 8px;font-size:10px;font-weight:750}.badge.orange{background:#fff1df;color:#a5660c}.badge.blue{background:#e8efff;color:#315da8}
 .search{margin-bottom:10px}.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center;z-index:5;padding:7px 4px calc(7px + env(safe-area-inset-bottom));box-shadow:0 -5px 18px #18313a0c}.nav{width:min(720px,100%);display:grid;grid-template-columns:repeat(5,1fr);gap:3px}.nav button{background:transparent;color:#809096;font-size:10px;padding:5px 2px;border-radius:10px}.nav button span{display:block;font-size:19px;margin-bottom:2px}.nav button.active{color:var(--teal);background:#eaf7f5;font-weight:800}
 .hidden{display:none!important}.hint{font-size:11px;color:var(--muted);margin:9px 0 0}.report-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.reportbox{padding:13px;background:#f3f8f7;border-radius:13px}.reportbox small{display:block;color:var(--muted)}.reportbox b{font-size:18px;color:var(--navy)}
+
+.statusline{max-width:980px;margin:0 auto 13px;display:flex;justify-content:space-between;font-size:11px;font-weight:700;opacity:.96}.top{background:linear-gradient(135deg,#075e62,#087f78 65%,#079b8d);padding:10px 16px 25px;border-radius:0 0 25px 25px}.brand{gap:10px;min-height:82px}.brandlogo{width:65px;height:65px;flex:none;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 4px 14px #003d3a44}.brandlogo .machine{font-size:24px;line-height:25px}.brandlogo b{font-size:13px;line-height:15px}.brandlogo b span{color:#168a50}.brandlogo b i{color:#dc3b42;font-style:normal}.brandcopy{display:flex;flex-direction:column;min-width:0}.brandcopy>b{font-size:22px;line-height:1.15}.brandcopy small{font-size:10px;letter-spacing:1px;opacity:.85}.brandcopy em{font-style:normal;font-size:10px;opacity:.9;margin-top:4px}.headerart{margin-left:auto;display:flex;align-items:center;gap:0;min-width:75px}.fabric{font-size:19px;letter-spacing:-8px;opacity:.95}.mannequin{font-size:42px;filter:drop-shadow(0 3px 2px #003d3a55)}.toptools{display:flex;flex-direction:column;gap:2px}.toptools button{background:transparent;color:white;font-size:22px;padding:0 3px}.welcome-card{display:flex;align-items:center;gap:12px;background:#e4f7ef;border:1px solid #d3eee2;border-radius:16px;padding:14px;margin:0 0 13px}.welcome-icon{font-size:27px}.welcome-card b{font-size:14px;color:#175e4b}.welcome-card p{margin:2px 0 0;font-size:11px;color:#5d8174}.stats{gap:9px}.stat{padding:12px;border-radius:15px}.stat .ico{width:35px;height:35px;border-radius:12px;font-size:19px}.stat strong{font-size:clamp(16px,4.5vw,21px);white-space:nowrap}.stat small{font-size:11px}.stat.blue .ico{background:#e4efff}.stat.green .ico{background:#e2f8e9}.stat.purple .ico{background:#f0e8ff}.stat.orange .ico{background:#fff0df}.quick{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.quick button{min-height:83px;border-radius:14px;padding:10px 4px;font-size:10px;line-height:1.25}.quick span{font-size:24px;margin-bottom:6px}.q-mint{background:#e4f7ef!important}.q-blue{background:#e8f2ff!important}.q-pink{background:#ffedf1!important}.q-lavender{background:#f0ebff!important}.q-green{background:#e9f7e9!important}.q-aqua{background:#e5f8f7!important}.recenthead{background:var(--teal);color:white;margin:-16px -16px 4px;padding:13px 15px;border-radius:14px 14px 0 0}.recenthead h2{color:white}.viewall{background:transparent;color:var(--teal);font-size:11px;font-weight:800}.recenthead .viewall{color:white}.customer-row{padding:12px 0}.avatar{background:#e8f0f8;color:#52718c;border-radius:50%}.bottom{padding-top:5px}.nav button.active{background:transparent;position:relative}.nav button.active:after{content:"";height:3px;width:25px;background:var(--teal);position:absolute;bottom:0;left:calc(50% - 12px);border-radius:3px}
 @media(min-width:700px){.stats{grid-template-columns:repeat(4,1fr)}.top{padding:25px 22px 38px}.welcome h1{font-size:30px}.fieldgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.measure-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.dashcols{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}.dashcols .panel{margin-top:14px}}
-@media(max-width:370px){.quick{grid-template-columns:repeat(2,1fr)}.fieldgrid{grid-template-columns:1fr}.field.full{grid-column:auto}}
+@media(max-width:370px){.brandcopy>b{font-size:18px}.brandlogo{width:55px;height:55px}.headerart{min-width:42px}.fabric{display:none}.mannequin{font-size:31px}.quick{grid-template-columns:repeat(3,1fr)}.fieldgrid{grid-template-columns:1fr}.field.full{grid-column:auto}}
 @media print{.top,.bottom,.no-print{display:none!important}body{background:#fff}.panel{box-shadow:none;border:1px solid #ddd}}
 </style>
 </head>
 <body>
-<header class="top"><div class="topinner">
- <div class="brand"><div class="mark">T</div><div><b>TAILOR PRO</b><small>by VERDANEX GLOBAL</small></div></div>
- <div class="welcome"><small id="todayLine">YOUR WORKSPACE</small><h1 id="hello">Welcome back</h1><p>Measure accurately. Manage orders. Grow your business.</p></div>
+<header class="top"><div class="statusline"><span>9:41</span><span>▮▮▮　◉　100% ▰</span></div><div class="topinner">
+ <div class="brand"><div class="brandlogo"><div class="machine">🧵</div><b><span>Tailor</span> <i>Pro</i></b></div><div class="brandcopy"><b>Tailor Pro</b><small>VERDANEX GLOBAL</small><em>Measure • Design • Deliver</em></div><div class="headerart"><div class="fabric">🧶 🧶 🧶</div><div class="mannequin">👗</div></div><div class="toptools"><button aria-label="Notifications">♧</button><button aria-label="More options" onclick="show('settings')">⋮</button></div></div>
 </div></header>
 <main>
 <section id="dashboard" class="section active">
+ <div class="welcome-card"><div class="welcome-icon">🤝</div><div><b>Welcome, Master Tailor!</b><p>Grow your tailoring business with ease.</p></div></div>
  <div class="stats">
-  <div class="stat teal"><div class="ico">👥</div><strong id="statCustomers">0</strong><small>Total customers</small></div>
-  <div class="stat blue"><div class="ico">🧵</div><strong id="statOrders">0</strong><small>Active orders</small></div>
-  <div class="stat orange"><div class="ico">₵</div><strong id="statSales">0.00</strong><small>Total charges</small></div>
-  <div class="stat purple"><div class="ico">◷</div><strong id="statBalance">0.00</strong><small>Outstanding balance</small></div>
+  <div class="stat blue"><div class="ico">👥</div><strong id="statCustomers">0</strong><small>Customers</small></div>
+  <div class="stat green"><div class="ico">👕</div><strong id="statOrders">0</strong><small>Orders</small></div>
+  <div class="stat purple"><div class="ico">💰</div><strong id="statSales">GH₵ 0.00</strong><small>Total Sales</small></div>
+  <div class="stat orange"><div class="ico">👛</div><strong id="statBalance">GH₵ 0.00</strong><small>Outstanding</small></div>
  </div>
- <div class="panel"><div class="panelhead"><h2>Quick actions</h2><span class="muted">Shortcuts</span></div><div class="quick">
-  <button onclick="show('customerForm')"><span>＋</span>New customer</button>
-  <button onclick="show('orders')"><span>🧵</span>New order</button>
-  <button onclick="show('reports')"><span>▤</span>Reports</button>
-  <button onclick="backupExport()"><span>⇩</span>Backup</button>
+ <div class="panel quickpanel"><div class="panelhead"><h2>Quick Actions</h2></div><div class="quick">
+  <button class="q-mint" onclick="clearCustomer();show('customerForm')"><span>👤＋</span>New Customer</button>
+  <button class="q-blue" onclick="show('customerForm')"><span>📏</span>Record Measurements</button>
+  <button class="q-pink" onclick="show('orders')"><span>🛒</span>Manage Orders</button>
+  <button class="q-lavender" onclick="show('customers')"><span>📄</span>Create Invoice</button>
+  <button class="q-green" onclick="show('customers')"><span>🖨️</span>Print Receipt</button>
+  <button class="q-aqua" onclick="show('reports')"><span>📊</span>View Reports</button>
  </div></div>
- <div class="dashcols">
-  <div class="panel"><div class="panelhead"><h2>Recent customers</h2><button class="btn light small" onclick="show('customers')">View all</button></div><div id="recentCustomers"></div></div>
-  <div class="panel"><div class="panelhead"><h2>Recent orders</h2><button class="btn light small" onclick="show('orders')">View all</button></div><div id="recentOrders"></div></div>
- </div>
+ <div class="panel"><div class="panelhead recenthead"><h2>◷　Recent Customers</h2><button class="viewall" onclick="show('customers')">View All →</button></div><div id="recentCustomers"></div></div>
+ <div class="panel"><div class="panelhead"><h2>Recent Orders</h2><button class="viewall" onclick="show('orders')">View All →</button></div><div id="recentOrders"></div></div>
 </section>
 <section id="customerForm" class="section">
  <h2 class="page-title">Customer details</h2><p class="page-sub">Save customer information and measurements.</p>
@@ -163,9 +165,9 @@ $("backupFile2").onchange=e=>{if(e.target.files[0])importFile(e.target.files[0])
 function saveSettings(){localStorage.setItem("tpBusinessName",$("businessName").value.trim()||"VERDANEX GLOBAL");alert("Settings saved.");refresh()}
 function refresh(){
  const cs=customers(),os=orders(),active=os.filter(o=>o.status!=="Collected"),charges=cs.reduce((s,c)=>s+Number(c.charge||0),0),adv=cs.reduce((s,c)=>s+Number(c.advance||0),0),bal=cs.reduce((s,c)=>s+Number(c.balance||0),0);
- $("statCustomers").textContent=cs.length;$("statOrders").textContent=active.length;$("statSales").textContent=charges.toFixed(2);$("statBalance").textContent=bal.toFixed(2);
+ $("statCustomers").textContent=cs.length;$("statOrders").textContent=active.length;$("statSales").textContent="GH₵ "+charges.toFixed(2);$("statBalance").textContent="GH₵ "+bal.toFixed(2);
  $("rCharges").textContent=money(charges,"GHS");$("rAdvances").textContent=money(adv,"GHS");$("rOutstanding").textContent=money(bal,"GHS");$("rCustomers").textContent=cs.length;$("rActive").textContent=active.length;$("rReady").textContent=os.filter(o=>o.status==="Ready for collection").length;
- $("recentCustomers").innerHTML=cs.slice(0,4).map(c=>`<div class="customer-row"><div class="avatar">${safe((c.name||"?").charAt(0).toUpperCase())}</div><div class="grow"><b>${safe(c.name)}</b><small>${safe(c.phone||"No phone")}</small></div><div class="amount">${money(c.balance,c.currency)}</div></div>`).join("")||'<div class="empty">Your saved customers will appear here.</div>';
+ $("recentCustomers").innerHTML=cs.slice(0,4).map(c=>{const count=os.filter(o=>o.customerId===c.id).length,paid=Number(c.balance||0)<=0;return `<div class="customer-row"><div class="avatar">${safe((c.name||"?").charAt(0).toUpperCase())}</div><div class="grow"><b>${safe(c.name)}</b><small>${safe(c.date||"Date not set")} · ${count} ${count===1?"order":"orders"}</small></div><span class="badge ${paid?"":"orange"}">${paid?"Paid":"Pending"}</span></div>`}).join("")||'<div class="empty">Your saved customers will appear here.</div>';
  $("recentOrders").innerHTML=os.slice(0,4).map(o=>`<div class="order-row"><div class="avatar">✂</div><div class="grow"><b>${safe(o.description)}</b><small>${safe(o.customerName)} · ${safe(o.due||"No due date")}</small></div><span class="badge">${safe(o.status)}</span></div>`).join("")||'<div class="empty">Your recent orders will appear here.</div>';
  $("oCustomer").innerHTML='<option value="">Select customer</option>'+cs.map(c=>`<option value="${safe(c.id)}">${safe(c.name)}</option>`).join("");
  $("businessName").value=localStorage.getItem("tpBusinessName")||"VERDANEX GLOBAL";
