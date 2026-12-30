@@ -4,5 +4,13 @@
   "start_url": "./",
   "display": "standalone",
   "background_color": "#f3f6fa",
-  "theme_color": "#0A2A5E"
+  "theme_color": "#047871",
+  "description": "Tailor Pro by VERDANEX GLOBAL is a professional tailoring management app for recording customer measurements, managing orders, creating invoices and receipts, and tracking customer balances. Designed for tailors and fashion businesses worldwide.",
+  "orientation": "any",
+  "lang": "en",
+  "dir": "auto",
+  "categories": [
+    "business",
+    "productivity"
+  ]
 }
