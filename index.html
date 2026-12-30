@@ -3,139 +3,139 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#087f78">
+<meta name="theme-color" content="#047871">
 <title>Tailor Pro by VERDANEX GLOBAL</title>
 <link rel="manifest" href="manifest.webmanifest">
 <style>
-:root{--teal:#087f78;--teal2:#0aa89d;--navy:#123b4a;--ink:#18313a;--muted:#71838a;--bg:#f3f7f7;--line:#e4eceb;--white:#fff;--shadow:0 8px 24px rgba(21,65,69,.07)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);font:14px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}
-button,input,select{font:inherit}button{cursor:pointer;border:0}
-.top{background:linear-gradient(125deg,#075e62,#078e83 58%,#13b7a5);color:#fff;padding:20px 16px 30px;border-radius:0 0 26px 26px}
-.topinner,main{max-width:980px;margin:auto}.brand{display:flex;align-items:center;gap:11px}.mark{width:44px;height:44px;border-radius:14px;background:#fff;color:var(--teal);display:grid;place-items:center;font-weight:900;font-size:22px;box-shadow:0 5px 15px #003d3a44}.brand b{display:block;font-size:17px;letter-spacing:.4px}.brand small{opacity:.8;font-size:11px}.welcome{margin-top:24px}.welcome small{opacity:.85}.welcome h1{font-size:25px;line-height:1.2;margin:5px 0}.welcome p{margin:6px 0 0;opacity:.85;font-size:12px}
-main{padding:0 14px 100px;margin-top:-15px}.section{display:none}.section.active{display:block}
-.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat{background:#fff;border-radius:17px;padding:14px;box-shadow:var(--shadow);min-width:0}.stat .ico{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:17px;margin-bottom:9px}.stat strong{display:block;font-size:21px;letter-spacing:-.5px}.stat small{color:var(--muted);font-size:11px}.stat.teal .ico{background:#dff6f2}.stat.blue .ico{background:#e6efff}.stat.orange .ico{background:#fff0dc}.stat.purple .ico{background:#f1eaff}
-.panel{background:#fff;border-radius:18px;padding:16px;margin-top:14px;box-shadow:var(--shadow)}.panelhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}.panelhead h2{font-size:15px;margin:0;color:var(--navy)}.muted{color:var(--muted);font-size:12px}
-.quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.quick button{background:#f1f8f7;color:var(--navy);border-radius:13px;padding:12px 4px;font-size:11px;font-weight:700}.quick span{display:block;font-size:21px;margin-bottom:5px}
-.customer-row,.order-row{display:flex;align-items:center;gap:10px;padding:11px 0;border-top:1px solid var(--line)}.avatar{width:38px;height:38px;border-radius:13px;background:#e4f5f2;color:var(--teal);display:grid;place-items:center;font-weight:800;flex:none}.grow{flex:1;min-width:0}.grow b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}.grow small{color:var(--muted);font-size:11px}.amount{text-align:right;font-weight:750;font-size:12px}.empty{padding:20px 8px;text-align:center;color:var(--muted);font-size:12px}
-.btn{background:var(--teal);color:#fff;padding:11px 14px;border-radius:11px;font-weight:700}.btn.light{background:#e8f5f3;color:var(--teal)}.btn.gray{background:#edf2f2;color:var(--navy)}.btn.red{background:#fff0ef;color:#b43c37}.btn.small{padding:7px 9px;font-size:11px;border-radius:8px}.actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-h2.page-title{font-size:20px;margin:19px 2px 4px;color:var(--navy)}.page-sub{margin:0 2px 14px;color:var(--muted);font-size:12px}
-.fieldgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.field{min-width:0}.field.full{grid-column:1/-1}label{display:block;font-size:11px;font-weight:700;color:#536a70;margin-bottom:5px}input,select{width:100%;padding:11px;border:1px solid #dce7e5;border-radius:10px;background:#fff;color:var(--ink);outline:none}input:focus,select:focus{border-color:var(--teal2);box-shadow:0 0 0 3px #0aa89d18}
-.tabs{display:flex;gap:6px;overflow:auto;padding-bottom:7px}.tabs button{white-space:nowrap;background:#eff5f4;color:#496168;border-radius:9px;padding:9px 11px;font-size:11px;font-weight:700}.tabs button.active{background:var(--teal);color:white}.measure-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.measure-grid .field input{padding:9px}
-.listitem{border:1px solid var(--line);border-radius:13px;padding:12px;margin-top:9px}.listitem .rowline{display:flex;align-items:center;justify-content:space-between;gap:8px}.badge{display:inline-block;background:#e5f5f1;color:#08766e;border-radius:30px;padding:4px 8px;font-size:10px;font-weight:750}.badge.orange{background:#fff1df;color:#a5660c}.badge.blue{background:#e8efff;color:#315da8}
-.search{margin-bottom:10px}.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center;z-index:5;padding:7px 4px calc(7px + env(safe-area-inset-bottom));box-shadow:0 -5px 18px #18313a0c}.nav{width:min(720px,100%);display:grid;grid-template-columns:repeat(5,1fr);gap:3px}.nav button{background:transparent;color:#809096;font-size:10px;padding:5px 2px;border-radius:10px}.nav button span{display:block;font-size:19px;margin-bottom:2px}.nav button.active{color:var(--teal);background:#eaf7f5;font-weight:800}
-.hidden{display:none!important}.hint{font-size:11px;color:var(--muted);margin:9px 0 0}.report-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.reportbox{padding:13px;background:#f3f8f7;border-radius:13px}.reportbox small{display:block;color:var(--muted)}.reportbox b{font-size:18px;color:var(--navy)}
-
-.statusline{max-width:980px;margin:0 auto 13px;display:flex;justify-content:space-between;font-size:11px;font-weight:700;opacity:.96}.top{background:linear-gradient(135deg,#075e62,#087f78 65%,#079b8d);padding:10px 16px 25px;border-radius:0 0 25px 25px}.brand{gap:10px;min-height:82px}.brandlogo{width:65px;height:65px;flex:none;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 4px 14px #003d3a44}.brandlogo .machine{font-size:24px;line-height:25px}.brandlogo b{font-size:13px;line-height:15px}.brandlogo b span{color:#168a50}.brandlogo b i{color:#dc3b42;font-style:normal}.brandcopy{display:flex;flex-direction:column;min-width:0}.brandcopy>b{font-size:22px;line-height:1.15}.brandcopy small{font-size:10px;letter-spacing:1px;opacity:.85}.brandcopy em{font-style:normal;font-size:10px;opacity:.9;margin-top:4px}.headerart{margin-left:auto;display:flex;align-items:center;gap:0;min-width:75px}.fabric{font-size:19px;letter-spacing:-8px;opacity:.95}.mannequin{font-size:42px;filter:drop-shadow(0 3px 2px #003d3a55)}.toptools{display:flex;flex-direction:column;gap:2px}.toptools button{background:transparent;color:white;font-size:22px;padding:0 3px}.welcome-card{display:flex;align-items:center;gap:12px;background:#e4f7ef;border:1px solid #d3eee2;border-radius:16px;padding:14px;margin:0 0 13px}.welcome-icon{font-size:27px}.welcome-card b{font-size:14px;color:#175e4b}.welcome-card p{margin:2px 0 0;font-size:11px;color:#5d8174}.stats{gap:9px}.stat{padding:12px;border-radius:15px}.stat .ico{width:35px;height:35px;border-radius:12px;font-size:19px}.stat strong{font-size:clamp(16px,4.5vw,21px);white-space:nowrap}.stat small{font-size:11px}.stat.blue .ico{background:#e4efff}.stat.green .ico{background:#e2f8e9}.stat.purple .ico{background:#f0e8ff}.stat.orange .ico{background:#fff0df}.quick{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.quick button{min-height:83px;border-radius:14px;padding:10px 4px;font-size:10px;line-height:1.25}.quick span{font-size:24px;margin-bottom:6px}.q-mint{background:#e4f7ef!important}.q-blue{background:#e8f2ff!important}.q-pink{background:#ffedf1!important}.q-lavender{background:#f0ebff!important}.q-green{background:#e9f7e9!important}.q-aqua{background:#e5f8f7!important}.recenthead{background:var(--teal);color:white;margin:-16px -16px 4px;padding:13px 15px;border-radius:14px 14px 0 0}.recenthead h2{color:white}.viewall{background:transparent;color:var(--teal);font-size:11px;font-weight:800}.recenthead .viewall{color:white}.customer-row{padding:12px 0}.avatar{background:#e8f0f8;color:#52718c;border-radius:50%}.bottom{padding-top:5px}.nav button.active{background:transparent;position:relative}.nav button.active:after{content:"";height:3px;width:25px;background:var(--teal);position:absolute;bottom:0;left:calc(50% - 12px);border-radius:3px}
-@media(min-width:700px){.stats{grid-template-columns:repeat(4,1fr)}.top{padding:25px 22px 38px}.welcome h1{font-size:30px}.fieldgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.measure-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.dashcols{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}.dashcols .panel{margin-top:14px}}
-@media(max-width:370px){.brandcopy>b{font-size:18px}.brandlogo{width:55px;height:55px}.headerart{min-width:42px}.fabric{display:none}.mannequin{font-size:31px}.quick{grid-template-columns:repeat(3,1fr)}.fieldgrid{grid-template-columns:1fr}.field.full{grid-column:auto}}
-@media print{.top,.bottom,.no-print{display:none!important}body{background:#fff}.panel{box-shadow:none;border:1px solid #ddd}}
+:root{--teal:#047871;--teal2:#0b9b8e;--navy:#123b48;--bg:#f2f7f7;--line:#dce8e7;--muted:#647777;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px system-ui,-apple-system,Segoe UI,sans-serif;color:#193638}
+header{background:linear-gradient(125deg,#035e5a,#0b9b8e);color:white;padding:18px 16px 22px;border-radius:0 0 24px 24px}
+.head,main{max-width:1050px;margin:auto}.head{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;object-fit:contain;background:white;border-radius:13px;padding:3px}h1{font-size:20px;margin:0;letter-spacing:.3px}header p{margin:3px 0 0;color:#d7fffa;font-size:12px}
+main{padding:16px 13px 90px}.welcome{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:4px 0 15px}.welcome h2{font-size:20px;margin:0;color:var(--navy)}.welcome p{margin:3px 0;color:var(--muted);font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}.stat{background:white;border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 3px 12px #174a4810}.stat small{color:var(--muted);font-size:12px}.stat strong{display:block;font-size:22px;color:var(--navy);margin-top:5px}.stat span{font-size:11px;color:var(--teal)}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:15px;margin:12px 0;box-shadow:0 3px 12px #174a480a}h2.section-title{font-size:16px;color:var(--navy);margin:0 0 12px}
+.actions-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.action{border:0;border-radius:13px;padding:14px 10px;text-align:left;background:#e8f7f5;color:#075e59;font-weight:700;min-height:72px;cursor:pointer}.action:nth-child(2){background:#edf2ff;color:#3557a0}.action:nth-child(3){background:#fff4e7;color:#98601d}.action:nth-child(4){background:#f2edff;color:#6949a5}.action:nth-child(5){background:#eaf5eb;color:#28703c}.action:nth-child(6){background:#fff0f1;color:#a13e4b}.action small{display:block;font-weight:500;font-size:11px;margin-top:4px;opacity:.8}
+.tabs{display:flex;gap:7px;overflow:auto;margin:0 0 12px;padding-bottom:2px}.tabs button,.toolbar button,button.btn{white-space:nowrap;border:0;border-radius:10px;padding:10px 13px;background:var(--teal);color:white;font-weight:650;font-size:13px;cursor:pointer}.tabs button{background:#e5f0ef;color:#315b59}.tabs button.active{background:var(--teal);color:white}.secondary{background:#e8f1f0!important;color:#165c58!important}.danger{background:#b52e35!important;color:white!important}
+.section{display:none}.section.active{display:block}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.field{min-width:0}label{display:block;color:#5d7372;font-size:12px;font-weight:650;margin-bottom:4px}input,select{width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;background:white;font:14px system-ui;color:#193638}.measure-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 12px}.measure{display:flex;align-items:center;gap:7px;border-bottom:1px dotted #dce5ec;padding:5px 0}.measure span{flex:1;font-size:12px}.measure input{width:82px;padding:7px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.record{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid var(--line);padding:11px;border-radius:11px;margin-top:8px}.record small{display:block;color:var(--muted);font-size:11px}.record .actions{display:flex;gap:5px;flex-wrap:wrap}.record .actions button{font-size:11px;padding:7px 8px}.pill{display:inline-block;background:#e5f6ed;color:#176c43;padding:3px 8px;border-radius:20px;font-size:11px}.note{font-size:12px;color:var(--muted)}.status{font-size:11px;border-radius:20px;padding:4px 8px;background:#edf5f4;color:#31605d}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:5}.bottom button{border:0;background:transparent;color:#66807e;font-size:11px;padding:5px 8px}.bottom button b{display:block;font-size:18px;font-weight:500}.bottom button.active{color:var(--teal);font-weight:800}
+.hidden{display:none!important}
+@media(min-width:700px){.stats{grid-template-columns:repeat(4,1fr)}.actions-grid{grid-template-columns:repeat(3,1fr)}.grid{grid-template-columns:repeat(4,1fr)}.measure-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:420px){.card{padding:12px}.record{align-items:flex-start;flex-direction:column}.record .actions{width:100%}}
+@media print{header,.bottom,.toolbar,.tabs,.actions,#recordsCard,.no-print{display:none!important}.section{display:block!important}body{background:#fff}}
 </style>
 </head>
 <body>
-<header class="top"><div class="statusline"><span>9:41</span><span>▮▮▮　◉　100% ▰</span></div><div class="topinner">
- <div class="brand"><div class="brandlogo"><div class="machine">🧵</div><b><span>Tailor</span> <i>Pro</i></b></div><div class="brandcopy"><b>Tailor Pro</b><small>VERDANEX GLOBAL</small><em>Measure • Design • Deliver</em></div><div class="headerart"><div class="fabric">🧶 🧶 🧶</div><div class="mannequin">👗</div></div><div class="toptools"><button aria-label="Notifications">♧</button><button aria-label="More options" onclick="show('settings')">⋮</button></div></div>
-</div></header>
+<header><div class="head"><img class="logo" src="verdanex-logo.jpg" alt="VERDANEX GLOBAL"><div><h1>TAILOR PRO</h1><p>by VERDANEX GLOBAL · Measure · Manage · Grow</p></div></div></header>
 <main>
-<section id="dashboard" class="section active">
- <div class="welcome-card"><div class="welcome-icon">🤝</div><div><b>Welcome, Master Tailor!</b><p>Grow your tailoring business with ease.</p></div></div>
- <div class="stats">
-  <div class="stat blue"><div class="ico">👥</div><strong id="statCustomers">0</strong><small>Customers</small></div>
-  <div class="stat green"><div class="ico">👕</div><strong id="statOrders">0</strong><small>Orders</small></div>
-  <div class="stat purple"><div class="ico">💰</div><strong id="statSales">GH₵ 0.00</strong><small>Total Sales</small></div>
-  <div class="stat orange"><div class="ico">👛</div><strong id="statBalance">GH₵ 0.00</strong><small>Outstanding</small></div>
- </div>
- <div class="panel quickpanel"><div class="panelhead"><h2>Quick Actions</h2></div><div class="quick">
-  <button class="q-mint" onclick="clearCustomer();show('customerForm')"><span>👤＋</span>New Customer</button>
-  <button class="q-blue" onclick="show('customerForm')"><span>📏</span>Record Measurements</button>
-  <button class="q-pink" onclick="show('orders')"><span>🛒</span>Manage Orders</button>
-  <button class="q-lavender" onclick="show('customers')"><span>📄</span>Create Invoice</button>
-  <button class="q-green" onclick="show('customers')"><span>🖨️</span>Print Receipt</button>
-  <button class="q-aqua" onclick="show('reports')"><span>📊</span>View Reports</button>
- </div></div>
- <div class="panel"><div class="panelhead recenthead"><h2>◷　Recent Customers</h2><button class="viewall" onclick="show('customers')">View All →</button></div><div id="recentCustomers"></div></div>
- <div class="panel"><div class="panelhead"><h2>Recent Orders</h2><button class="viewall" onclick="show('orders')">View All →</button></div><div id="recentOrders"></div></div>
+<section id="homePage" class="page">
+<div class="welcome"><div><h2>Welcome back!</h2><p>Your tailoring business at a glance.</p></div><span class="pill">Business dashboard</span></div>
+<div class="stats">
+<div class="stat"><small>Total customers</small><strong id="statCustomers">0</strong><span>Saved customer records</span></div>
+<div class="stat"><small>Orders in progress</small><strong id="statOrders">0</strong><span>Not yet completed</span></div>
+<div class="stat"><small>Total sales value</small><strong id="statSales">GHS 0.00</strong><span>Recorded customer charges</span></div>
+<div class="stat"><small>Outstanding balance</small><strong id="statBalance">GHS 0.00</strong><span>Amount yet to be paid</span></div>
+</div>
+<div class="card"><h2 class="section-title">Quick actions</h2><div class="actions-grid">
+<button class="action" onclick="showPage('customers');clearForm()">＋ New customer<small>Register a customer</small></button>
+<button class="action" onclick="showPage('customers');$('name').focus()">✂ Measurements<small>Record body measurements</small></button>
+<button class="action" onclick="showPage('orders')">▣ Manage orders<small>Track garment progress</small></button>
+<button class="action" onclick="showPage('customers');$('recordsCard').scrollIntoView()">▤ Invoices & receipts<small>Open customer documents</small></button>
+<button class="action" onclick="showPage('reports')">▥ Sales reports<small>Review sales and balances</small></button>
+<button class="action" onclick="showPage('settings')">⚙ Settings<small>Business preferences</small></button>
+</div></div>
+<div class="card"><h2 class="section-title">Recent customers</h2><div id="recentRecords" class="note">No customer records yet.</div></div>
 </section>
-<section id="customerForm" class="section">
- <h2 class="page-title">Customer details</h2><p class="page-sub">Save customer information and measurements.</p>
- <div class="panel">
-  <div class="fieldgrid">
-   <div class="field"><label>Customer name *</label><input id="cName" placeholder="Full name"></div>
-   <div class="field"><label>Telephone</label><input id="cPhone" type="tel" placeholder="Phone number"></div>
-   <div class="field"><label>Date</label><input id="cDate" type="date"></div>
-   <div class="field"><label>Currency</label><select id="cCurrency"><option>GHS</option><option>USD</option><option>GBP</option><option>EUR</option><option>NGN</option><option>ZAR</option><option>KES</option><option>CAD</option><option>AUD</option></select></div>
-   <div class="field"><label>Total charge</label><input id="cCharge" type="number" min="0" step=".01" placeholder="0.00"></div>
-   <div class="field"><label>Advance paid</label><input id="cAdvance" type="number" min="0" step=".01" placeholder="0.00"></div>
-   <div class="field"><label>Balance</label><input id="cBalance" readonly value="0.00"></div>
-   <div class="field"><label>Measurement unit</label><select id="cUnit"><option value="in">Inches (in)</option><option value="cm">Centimetres (cm)</option></select></div>
-  </div>
-  <p class="hint">Use one measurement unit consistently for this customer.</p>
- </div>
- <div class="panel"><div class="panelhead"><h2>Measurements</h2></div>
-  <div class="tabs"><button class="active" data-mtab="ladies">Ladies</button><button data-mtab="suit">Men's suit / coat</button><button data-mtab="trousers">Trousers / shorts</button><button data-mtab="shirt">Shirt / long sleeve</button></div>
-  <div id="measurementFields"></div>
- </div>
- <div class="actions no-print"><button class="btn" id="saveCustomer">Save customer</button><button class="btn gray" onclick="clearCustomer()">Clear form</button></div>
+
+<section id="customersPage" class="page hidden">
+<div class="welcome"><div><h2>Customers & measurements</h2><p>Save customer details and garment measurements.</p></div></div>
+<div class="card"><h2 class="section-title">Customer details</h2><div class="grid">
+<div class="field"><label>Customer name</label><input id="name" placeholder="Full name"></div>
+<div class="field"><label>Telephone</label><input id="phone" type="tel" placeholder="Phone number"></div>
+<div class="field"><label>Date</label><input id="date" type="date"></div>
+<div class="field"><label>Currency</label><select id="currency"><option>GHS</option><option>USD</option><option>GBP</option><option>EUR</option><option>NGN</option><option>ZAR</option><option>KES</option><option>CAD</option><option>AUD</option></select></div>
+<div class="field"><label>Charge</label><input id="charge" type="number" min="0" step="0.01"></div>
+<div class="field"><label>Advance paid</label><input id="advance" type="number" min="0" step="0.01"></div>
+<div class="field"><label>Balance</label><input id="balance" readonly value="0.00"></div>
+<div class="field"><label>Measurement unit</label><select id="unit"><option value="in">Inches (in)</option><option value="cm">Centimetres (cm)</option></select></div>
+</div><p class="note">Choose one unit per customer and use it consistently.</p></div>
+<div class="card"><h2 class="section-title">Measurements</h2><div class="tabs"><button class="active" data-tab="ladies">Ladies</button><button data-tab="suit">Men's suit / coat</button><button data-tab="trousers">Trousers / shorts</button><button data-tab="shirt">Shirt / long sleeve</button></div>
+<div class="section active" id="ladies"><h3>DRESS, SKIRT & BLOUSE / KABA & SLIT</h3><div class="measure-grid" id="ladiesFields"></div></div>
+<div class="section" id="suit"><h3>POLITICAL SUIT OR COAT</h3><div class="measure-grid" id="suitFields"></div></div>
+<div class="section" id="trousers"><h3>TROUSERS OR SHORTS</h3><div class="measure-grid" id="trousersFields"></div></div>
+<div class="section" id="shirt"><h3>SHIRT / LONG SLEEVE</h3><div class="measure-grid" id="shirtFields"></div></div></div>
+<div class="toolbar"><button id="save">Save customer</button><button class="secondary" id="clear">Clear form</button><button class="secondary" onclick="window.print()">Print sheet</button></div>
+<div class="card" id="recordsCard"><h2 class="section-title">Customer records <span class="pill" id="count">0 saved</span></h2><input id="search" placeholder="Search customer or phone"><div id="records"></div><p class="note">Records are stored locally in this browser on this device. Export backups regularly.</p><div class="toolbar"><button class="secondary" id="export">Export backup</button><label class="btn secondary" for="import">Import backup</label><input id="import" type="file" accept="application/json" hidden></div></div>
 </section>
-<section id="customers" class="section">
- <h2 class="page-title">Customers</h2><p class="page-sub">Find and manage your customer records.</p>
- <div class="panel"><input class="search" id="customerSearch" placeholder="Search by name or phone"><div id="customerList"></div><div class="actions no-print"><button class="btn light" onclick="backupExport()">Export backup</button><label class="btn light" for="backupFile">Import backup</label><input id="backupFile" class="hidden" type="file" accept="application/json"></div></div>
+
+<section id="ordersPage" class="page hidden">
+<div class="welcome"><div><h2>Order management</h2><p>Track the progress of each customer's garment order.</p></div></div>
+<div class="card"><h2 class="section-title">Add or update order status</h2><div class="grid">
+<div class="field"><label>Customer</label><select id="orderCustomer"><option value="">Select customer</option></select></div>
+<div class="field"><label>Garment / order description</label><input id="orderDescription" placeholder="e.g. Two-piece suit"></div>
+<div class="field"><label>Due date</label><input id="orderDue" type="date"></div>
+<div class="field"><label>Order status</label><select id="orderStatus"><option>New</option><option>Cutting</option><option>Sewing</option><option>Finishing</option><option>Ready for collection</option><option>Collected</option></select></div>
+</div><div class="toolbar"><button id="saveOrder">Save order</button></div><p class="note">Orders are saved on this device and linked to a customer record.</p></div>
+<div class="card"><h2 class="section-title">Orders</h2><div id="ordersList" class="note">No orders yet.</div></div>
 </section>
-<section id="orders" class="section">
- <h2 class="page-title">Order management</h2><p class="page-sub">Track each garment from new order to collection.</p>
- <div class="panel">
-  <div class="fieldgrid">
-   <div class="field"><label>Customer *</label><select id="oCustomer"></select></div>
-   <div class="field"><label>Garment / order description *</label><input id="oDescription" placeholder="e.g. Two-piece suit"></div>
-   <div class="field"><label>Due date</label><input id="oDue" type="date"></div>
-   <div class="field"><label>Order status</label><select id="oStatus"><option>New</option><option>Cutting</option><option>Sewing</option><option>Finishing</option><option>Ready for collection</option><option>Collected</option></select></div>
-  </div>
-  <div class="actions"><button class="btn" id="saveOrder">Save order</button><button class="btn gray" onclick="clearOrder()">Clear</button></div>
- </div>
- <div class="panel"><div class="panelhead"><h2>All orders</h2></div><input class="search" id="orderSearch" placeholder="Search customer or garment"><div id="orderList"></div></div>
+
+<section id="reportsPage" class="page hidden">
+<div class="welcome"><div><h2>Business reports</h2><p>A summary based on your saved customer records.</p></div></div>
+<div class="stats">
+<div class="stat"><small>Customers</small><strong id="reportCustomers">0</strong></div>
+<div class="stat"><small>Sales value</small><strong id="reportSales">GHS 0.00</strong></div>
+<div class="stat"><small>Advance received</small><strong id="reportPaid">GHS 0.00</strong></div>
+<div class="stat"><small>Balance due</small><strong id="reportDue">GHS 0.00</strong></div>
+</div>
+<div class="card"><h2 class="section-title">Financial summary</h2><p id="reportSummary" class="note">Save customer charges and advance payments to see your summary.</p></div>
 </section>
-<section id="reports" class="section">
- <h2 class="page-title">Business reports</h2><p class="page-sub">A quick view of your recorded business activity.</p>
- <div class="panel"><div class="report-grid">
-  <div class="reportbox"><small>Total charges</small><b id="rCharges">GHS 0.00</b></div>
-  <div class="reportbox"><small>Total advances</small><b id="rAdvances">GHS 0.00</b></div>
-  <div class="reportbox"><small>Outstanding balances</small><b id="rOutstanding">GHS 0.00</b></div>
-  <div class="reportbox"><small>Customers</small><b id="rCustomers">0</b></div>
-  <div class="reportbox"><small>Active orders</small><b id="rActive">0</b></div>
-  <div class="reportbox"><small>Ready for collection</small><b id="rReady">0</b></div>
- </div><p class="hint">Reports use the customer charges and advances saved in this browser. Currency totals are displayed as recorded; no currency conversion is performed.</p></div>
-</section>
-<section id="settings" class="section">
- <h2 class="page-title">Settings</h2><p class="page-sub">Manage your business display and data backup.</p>
- <div class="panel"><div class="field"><label>Business name</label><input id="businessName" placeholder="VERDANEX GLOBAL"></div><div class="actions"><button class="btn" onclick="saveSettings()">Save settings</button></div></div>
- <div class="panel"><h2>Data backup</h2><p class="muted">Your records are stored on this device and browser. Export a backup regularly, especially before changing phones or clearing browser data.</p><div class="actions"><button class="btn light" onclick="backupExport()">Export backup</button><label class="btn light" for="backupFile2">Import backup</label><input id="backupFile2" class="hidden" type="file" accept="application/json"></div></div>
- <div class="panel"><h2>About Tailor Pro</h2><p class="muted">Tailor Pro by VERDANEX GLOBAL<br>Measure · Manage · Grow</p></div>
+
+<section id="settingsPage" class="page hidden">
+<div class="welcome"><div><h2>Settings</h2><p>Business information and data tools.</p></div></div>
+<div class="card"><h2 class="section-title">Business profile</h2><div class="grid">
+<div class="field"><label>Business name</label><input id="businessName" value="VERDANEX GLOBAL"></div>
+<div class="field"><label>App name</label><input value="Tailor Pro" readonly></div>
+</div><div class="toolbar"><button id="saveSettings">Save settings</button></div><p class="note">Business name is used on the app dashboard. Existing invoice branding remains VERDANEX GLOBAL.</p></div>
+<div class="card"><h2 class="section-title">Data management</h2><p class="note">Your records are stored in this browser on this device. Export a backup regularly before clearing browser data or changing devices.</p><div class="toolbar"><button id="settingsExport" class="secondary">Export customer backup</button></div></div>
 </section>
 </main>
-<nav class="bottom no-print"><div class="nav">
- <button class="active" data-page="dashboard"><span>⌂</span>Home</button>
- <button data-page="customers"><span>♙</span>Customers</button>
- <button data-page="orders"><span>✂</span>Orders</button>
- <button data-page="reports"><span>▤</span>Reports</button>
- <button data-page="settings"><span>⚙</span>Settings</button>
-</div></nav>
+<nav class="bottom no-print">
+<button class="active" data-page="home"><b>⌂</b>Home</button>
+<button data-page="customers"><b>♙</b>Customers</button>
+<button data-page="orders"><b>▣</b>Orders</button>
+<button data-page="reports"><b>▥</b>Reports</button>
+<button data-page="settings"><b>⚙</b>Settings</button>
+</nav>
 <script>
-const $=id=>document.getElementById(id);
-const measureSets={
- ladies:["Bust","Waist","Hip","Shoulder","Across Back","Across Chest","Shoulder to Nipple","Nipple to Nipple","Shoulder to Under Bust","Shoulder to Waist","Shoulder to Hip","Blouse Length","Kaba Length","Hip Depth","Skirt Length","Sleeve Length","Slit Length","Around Arm","Dress Length"],
- suit:["Length","1/2 Back","Sleeve","Around Arm","1/2 Chest","1/2 Natural Waist","Shoulder","Seam","Chest with Sleeve"],
- trousers:["Waist","Length","Thighs","Bass","Seat","Knee","Flap"],
- shirt:["Length","Back","Sleeve","Collar","Chest","Around Arm","Cuff"]
-};
-let activeMeasure="ladies",editingCustomer=null,editingOrder=null;
-const read=(key,def=[])=>{try{return JSON.parse(localStorage.getItem(key)||JSON.stringify(def))}catch{return def}};
-const write=(key,val)=>localStorage.setItem(key,JSON.stringify(val));
-const customers=()=>read("tpRecords"),orders=()=>read("tpOrders");
-function money(v,c="GHS"){return `${c} ${Number(v||0).toFixed(2)}`}
-function safe(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function show(id){document.querySelectorAll(".section").forEach(s=>s.classList.toggle("active",s.id===id));document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===id));refresh();window.scrollTo({top:0,behavior:"smooth"})}
-document.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>show(b.dataset.page));
-function buildMeasurements(){const root=$("measurementFields");root.innerHTML="";Object.entries(measureSets).forEach(([group,names])=>{const box=document.createElement("div");box.dataset.measureGroup=group;box.className=group===activeMeasure?"":"hidden";const grid=document.createElement("div");grid.className="measure-grid";names.forEach(name=>{const f=document.createElement("div");f.className="field";f.innerHTML=`<label>${safe(name)}</label><input data-group="${group}" data-name="${safe(name)}" placeholder="—">`;grid.append(f)});box.append(grid);root.append(box)})}
-buildMeasurements();
-document.querySelectorAll("[data-mtab]").forEach(b=>b.onclick=()=>{activeMeasure=b.dataset.mtab;document.querySelectorAll("[data-mtab]").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll("[data-measure-group]").forEach(x=>x.classList.toggle("hidden",x.dataset.measureGroup!==activeMeasure))});
-$("cDate").value=new Date().toISOString().slice(0,10);
-refresh();
+const fields={ladies:["Bust","Waist","Hip","Shoulder","Across Back","Across Chest","Shoulder to Nipple","Nipple to Nipple","Shoulder to Under Bust","Shoulder to Waist","Shoulder to Hip","Blouse Length","Kaba Length","Hip Depth","Skirt Length","Sleeve Length","Slit Length","Around Arm","Dress Length"],suit:["Length","1/2 Back","Sleeve","Around Arm","1/2 Chest","1/2 Natural Waist","Shoulder","Seam","Chest with Sleeve"],trousers:["Waist","Length","Thighs","Bass","Seat","Knee","Flap"],shirt:["Length","Back","Sleeve","Collar","Chest","Around Arm","Cuff"]};
+const $=id=>document.getElementById(id);let current=null,editingOrder=null;
+for(const [g,names] of Object.entries(fields))for(const n of names){const l=document.createElement("label");l.className="measure";const s=document.createElement("span");s.textContent=n;const i=document.createElement("input");i.placeholder="—";i.dataset.group=g;i.dataset.name=n;l.append(s,i);$(g+"Fields").append(l)}
+const get=()=>JSON.parse(localStorage.getItem("tpRecords")||"[]"),put=a=>{localStorage.setItem("tpRecords",JSON.stringify(a));render();updateDashboard()};
+const getOrders=()=>JSON.parse(localStorage.getItem("tpOrders")||"[]"),putOrders=a=>{localStorage.setItem("tpOrders",JSON.stringify(a));renderOrders();updateDashboard()};
+function calc(){$("balance").value=((Number($("charge").value)||0)-(Number($("advance").value)||0)).toFixed(2)}$("charge").oninput=$("advance").oninput=calc;
+function clearForm(){current=null;["name","phone","charge","advance"].forEach(x=>$(x).value="");$("date").value=new Date().toISOString().slice(0,10);$("currency").value="GHS";$("unit").value="in";document.querySelectorAll("[data-group]").forEach(x=>x.value="");calc();$("save").textContent="Save customer"}
+function collect(){let m={};document.querySelectorAll("[data-group]").forEach(x=>{m[x.dataset.group]??={};m[x.dataset.group][x.dataset.name]=x.value});return{id:current||String(Date.now()),name:$("name").value.trim(),phone:$("phone").value,date:$("date").value,currency:$("currency").value,unit:$("unit").value,charge:$("charge").value,advance:$("advance").value,balance:$("balance").value,measurements:m}}
+$("save").onclick=()=>{let d=collect();if(!d.name){alert("Enter customer name first.");return}if(Number(d.advance)>Number(d.charge)){alert("Advance cannot be greater than the total charge.");return}let a=get(),i=a.findIndex(x=>x.id===d.id);if(i<0)a.unshift(d);else a[i]=d;put(a);current=d.id;$("save").textContent="Update customer";alert("Record saved on this device.")};
+function openRecord(d){showPage("customers");current=d.id;$("name").value=d.name;$("phone").value=d.phone;$("date").value=d.date;$("currency").value=d.currency||"GHS";$("unit").value=d.unit||"in";$("charge").value=d.charge;$("advance").value=d.advance;calc();document.querySelectorAll("[data-group]").forEach(x=>x.value=d.measurements?.[x.dataset.group]?.[x.dataset.name]||"");$("save").textContent="Update customer";window.scrollTo({top:0,behavior:"smooth"})}
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function money(d,v){return `${esc(d.currency||"GHS")} ${Number(v||0).toFixed(2)}`}
+function documentText(d,type){const isInvoice=type==="invoice",title=isInvoice?"INVOICE":"PAYMENT RECEIPT",number=(isInvoice?"INV-":"RCT-")+String(d.id).replace(/[^a-zA-Z0-9]/g,"").slice(-12),paid=Number(d.advance||0),charge=Number(d.charge||0),balance=Number(d.balance||Math.max(0,charge-paid));const rows=isInvoice?`<tr><td>Tailoring service / garment order</td><td>${money(d,charge)}</td></tr>`:`<tr><td>Payment received</td><td>${money(d,paid)}</td></tr>`;const measureRows=Object.entries(d.measurements||{}).map(([group,items])=>{const filled=Object.entries(items||{}).filter(([,v])=>String(v??"").trim()!=="");if(!filled.length)return "";return `<h3>${esc(({ladies:"Ladies",suit:"Men's suit / coat",trousers:"Trousers / shorts",shirt:"Shirt / long sleeve"})[group]||group)}</h3><p>${filled.map(([k,v])=>`${esc(k)}: <b>${esc(v)} ${esc(d.unit||"in")}</b>`).join(" · ")}</p>`}).join("");const bodyText=["VERDANEX GLOBAL — TAILOR PRO",title,`Document: ${number}`,`Date: ${d.date||""}`,`Customer: ${d.name||""}`,`Telephone: ${d.phone||""}`,isInvoice?`Total charge: ${money(d,charge)}`:`Amount received: ${money(d,paid)}`,`Advance paid: ${money(d,paid)}`,`Balance due: ${money(d,balance)}`].join("\n");return{number,title,bodyText,html:`<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title><style>body{font:15px Arial;color:#183;background:#f2f7f7;margin:0}.paper{max-width:760px;margin:20px auto;background:white;padding:25px}h1{color:#047871}.controls{text-align:center;padding:15px}button{padding:12px;background:#047871;color:white;border:0;border-radius:8px}table{width:100%;border-collapse:collapse}td,th{padding:12px;border-bottom:1px solid #ddd;text-align:left}.total{text-align:right;font-weight:bold;margin-top:20px}@media print{.controls{display:none}.paper{margin:0}}</style></head><body><div class="controls"><button onclick="print()">Print / Save PDF</button> <button onclick="shareDoc()">Share</button></div><article class="paper"><h1>VERDANEX GLOBAL · TAILOR PRO</h1><h2>${title}</h2><p><b>${number}</b> · ${esc(d.date||"")}</p><p>Customer: ${esc(d.name)}<br>Telephone: ${esc(d.phone||"—")}</p><table><tr><th>Description</th><th>Amount</th></tr>${rows}</table><div class="total">Advance paid: ${money(d,paid)}<br>Balance due: ${money(d,balance)}</div>${isInvoice?`<h3>Measurement summary</h3>${measureRows}`:""}<p>Thank you for choosing VERDANEX GLOBAL.</p></article><script>const shareText=${JSON.stringify(bodyText)};async function shareDoc(){try{if(navigator.share)await navigator.share({title:${JSON.stringify(title+" "+number)},text:shareText});else{await navigator.clipboard.writeText(shareText);alert("Document details copied.")}}catch(e){if(e.name!=="AbortError")alert("Use Print / Save PDF to create a shareable document.")}}<\/script></body></html>`}}
+function showDocument(d,type){if(type==="receipt"&&Number(d.advance||0)<=0){alert("No advance payment is recorded. Enter an advance amount and save first.");return}const doc=documentText(d,type),w=window.open("","_blank");if(!w){alert("Please allow pop-ups for this site.");return}w.document.open();w.document.write(doc.html);w.document.close()}
+function render(){let q=($("search")?.value||"").toLowerCase(),all=get(),a=all.filter(d=>(d.name+" "+d.phone).toLowerCase().includes(q));$("records").innerHTML="";$("count").textContent=all.length+" saved";if(!a.length){$("records").textContent="No matching customer records.";return}a.forEach(d=>{let r=document.createElement("div");r.className="record";let info=document.createElement("div"),b=document.createElement("b"),sm=document.createElement("small");b.textContent=d.name;sm.textContent=(d.phone||"No phone")+" · "+(d.date||"")+" · "+money(d,d.balance);info.append(b,sm);let ac=document.createElement("div");ac.className="actions";for(const [label,fn,cls] of [["Open",()=>openRecord(d),""],["Invoice",()=>showDocument(d,"invoice"),"secondary"],["Receipt",()=>showDocument(d,"receipt"),"secondary"],["Delete",()=>{if(confirm("Delete this record?"))put(get().filter(x=>x.id!==d.id))},"danger"]]){let bt=document.createElement("button");bt.textContent=label;bt.className=cls;bt.onclick=fn;ac.append(bt)}r.append(info,ac);$("records").append(r)});$("recentRecords").innerHTML=all.slice(0,4).map(d=>`<div class="record"><div><b>${esc(d.name)}</b><small>${esc(d.phone||"No phone")} · ${money(d,d.balance)} due</small></div><span class="status">Customer</span></div>`).join("")||"No customer records yet."}
+function updateDashboard(){const a=get(),o=getOrders(),sum=k=>a.reduce((s,d)=>s+Number(d[k]||0),0),currency=a[0]?.currency||$("currency")?.value||"GHS";$("statCustomers").textContent=a.length;$("statOrders").textContent=o.filter(x=>x.status!=="Collected").length;$("statSales").textContent=currency+" "+sum("charge").toFixed(2);$("statBalance").textContent=currency+" "+sum("balance").toFixed(2);$("reportCustomers").textContent=a.length;$("reportSales").textContent=currency+" "+sum("charge").toFixed(2);$("reportPaid").textContent=currency+" "+sum("advance").toFixed(2);$("reportDue").textContent=currency+" "+sum("balance").toFixed(2);$("reportSummary").textContent=`You have ${a.length} customer record(s), ${o.length} order(s), ${currency} ${sum("advance").toFixed(2)} in recorded advances and ${currency} ${sum("balance").toFixed(2)} outstanding.`;let sel=$("orderCustomer"),old=sel.value;sel.innerHTML='<option value="">Select customer</option>'+a.map(d=>`<option value="${esc(d.id)}">${esc(d.name)}</option>`).join("");sel.value=old}
+function showPage(name){document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));$(name+"Page").classList.remove("hidden");document.querySelectorAll(".bottom button").forEach(b=>b.classList.toggle("active",b.dataset.page===name));if(name==="orders")renderOrders();if(name==="reports"||name==="home")updateDashboard();window.scrollTo(0,0)}
+document.querySelectorAll(".bottom button").forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll("#customersPage .section").forEach(x=>x.classList.toggle("active",x.id===b.dataset.tab))});
+$("new")?.addEventListener("click",clearForm);$("clear").onclick=()=>confirm("Clear current form?")&&clearForm();$("search").oninput=render;
+function exportBackup(){let a=document.createElement("a"),u=URL.createObjectURL(new Blob([JSON.stringify(get(),null,2)],{type:"application/json"}));a.href=u;a.download="tailor-pro-backup.json";a.click();URL.revokeObjectURL(u)}
+$("export").onclick=exportBackup;$("settingsExport").onclick=exportBackup;
+$("import").onchange=async e=>{try{let a=JSON.parse(await e.target.files[0].text()),m=new Map(get().map(x=>[x.id,x]));a.forEach(x=>m.set(x.id,x));put([...m.values()]);alert("Backup imported.")}catch{alert("Could not read backup.")}e.target.value=""};
+$("saveOrder").onclick=()=>{const customer=get().find(d=>d.id===$("orderCustomer").value);if(!customer){alert("Select a customer first.");return}if(!$("orderDescription").value.trim()){alert("Enter the garment or order description.");return}let a=getOrders();a.unshift({id:editingOrder||String(Date.now()),customerId:customer.id,description:$("orderDescription").value.trim(),due:$("orderDue").value,status:$("orderStatus").value});putOrders(a);editingOrder=null;$("orderDescription").value="";$("orderDue").value="";$("orderStatus").value="New";alert("Order saved on this device.")};
+function renderOrders(){let a=getOrders();$("ordersList").innerHTML=a.map(o=>{let c=get().find(d=>d.id===o.customerId);return `<div class="record"><div><b>${esc(o.description)}</b><small>${esc(c?.name||"Customer record unavailable")} · Due: ${esc(o.due||"Not set")}</small><span class="status">${esc(o.status)}</span></div><div class="actions"><button class="secondary" onclick="editOrder('${esc(o.id)}')">Edit</button><button class="danger" onclick="deleteOrder('${esc(o.id)}')">Delete</button></div></div>`}).join("")||"No orders yet."}
+window.editOrder=id=>{let o=getOrders().find(x=>x.id===id);if(!o)return;editingOrder=o.id;$("orderCustomer").value=o.customerId;$("orderDescription").value=o.description;$("orderDue").value=o.due;$("orderStatus").value=o.status;window.scrollTo(0,0)};
+window.deleteOrder=id=>{if(confirm("Delete this order?"))putOrders(getOrders().filter(o=>o.id!==id))};
+$("saveSettings").onclick=()=>{localStorage.setItem("tpBusinessName",$("businessName").value.trim()||"VERDANEX GLOBAL");alert("Settings saved on this device.")};
+$("businessName").value=localStorage.getItem("tpBusinessName")||"VERDANEX GLOBAL";
+$("date").value=new Date().toISOString().slice(0,10);clearForm();render();renderOrders();updateDashboard();
+</script>
+</body></html>
