@@ -65,7 +65,7 @@ main{padding:16px 13px 90px}.welcome{display:flex;justify-content:space-between;
 <div class="section" id="trousers"><h3>TROUSERS OR SHORTS</h3><div class="measure-grid" id="trousersFields"></div></div>
 <div class="section" id="shirt"><h3>SHIRT / LONG SLEEVE</h3><div class="measure-grid" id="shirtFields"></div></div></div>
 <div class="toolbar"><button id="save">Save customer</button><button class="secondary" id="clear">Clear form</button><button class="secondary" onclick="window.print()">Print sheet</button></div>
-<div class="card" id="recordsCard"><h2 class="section-title">Customer records <span class="pill" id="count">0 saved</span></h2><input id="search" placeholder="Search customer or phone"><div id="records"></div><p class="note">Records are stored locally in this browser on this device. Export backups regularly.</p><div class="toolbar"><button class="secondary" id="export">Export backup</button><label class="btn secondary" for="import">Import backup</label><input id="import" type="file" accept="application/json" hidden></div></div>
+<div class="card" id="recordsCard"><h2 class="section-title">Customer records <span class="pill" id="count">0 saved</span></h2><input id="search" placeholder="Search customer or phone"><div id="records"></div><p class="note">Records are stored locally in this browser on this device. Back up or restore them in Settings.</p></div>
 </section>
 
 <section id="ordersPage" class="page hidden">
@@ -101,7 +101,7 @@ main{padding:16px 13px 90px}.welcome{display:flex;justify-content:space-between;
 <div class="toolbar"><button type="button" id="chooseLogo">Upload logo</button><button type="button" class="secondary" id="removeLogo">Use default logo</button></div>
 <input id="logoFile" type="file" accept="image/png,image/jpeg,image/webp" hidden>
 <p class="note">PNG, JPG or WebP. The logo appears in the header and on invoices and receipts, and is saved on this device only.</p></div>
-<div class="card"><h2 class="section-title">Data management</h2><p class="note">Your records are stored in this browser on this device. Export a backup regularly before clearing browser data or changing devices.</p><div class="toolbar"><button id="settingsExport" class="secondary">Export customer backup</button></div></div>
+<div class="card"><h2 class="section-title">Data management</h2><p class="note">Your records are stored in this browser on this device. Export a backup regularly before clearing browser data or changing devices.</p><div class="toolbar"><button type="button" id="export" class="secondary">Export customer backup</button><button type="button" id="chooseImport" class="secondary">Import backup</button></div><input id="import" type="file" accept="application/json" hidden></div>
 </section>
 </main>
 <nav class="bottom no-print">
@@ -133,7 +133,7 @@ document.querySelectorAll(".bottom button").forEach(b=>b.onclick=()=>showPage(b.
 document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll("#customersPage .section").forEach(x=>x.classList.toggle("active",x.id===b.dataset.tab))});
 $("new")?.addEventListener("click",clearForm);$("clear").onclick=()=>confirm("Clear current form?")&&clearForm();$("search").oninput=render;
 function exportBackup(){let a=document.createElement("a"),u=URL.createObjectURL(new Blob([JSON.stringify(get(),null,2)],{type:"application/json"}));a.href=u;a.download="tailor-pro-backup.json";a.click();URL.revokeObjectURL(u)}
-$("export").onclick=exportBackup;$("settingsExport").onclick=exportBackup;
+$("export").onclick=exportBackup;$("chooseImport").onclick=()=>$("import").click();
 $("import").onchange=async e=>{try{let a=JSON.parse(await e.target.files[0].text()),m=new Map(get().map(x=>[x.id,x]));a.forEach(x=>m.set(x.id,x));put([...m.values()]);alert("Backup imported.")}catch{alert("Could not read backup.")}e.target.value=""};
 $("saveOrder").onclick=()=>{const customer=get().find(d=>d.id===$("orderCustomer").value);if(!customer){alert("Select a customer first.");return}if(!$("orderDescription").value.trim()){alert("Enter the garment or order description.");return}let a=getOrders();a.unshift({id:editingOrder||String(Date.now()),customerId:customer.id,description:$("orderDescription").value.trim(),due:$("orderDue").value,status:$("orderStatus").value});putOrders(a);editingOrder=null;$("orderDescription").value="";$("orderDue").value="";$("orderStatus").value="New";alert("Order saved on this device.")};
 function renderOrders(){let a=getOrders();$("ordersList").innerHTML=a.map(o=>{let c=get().find(d=>d.id===o.customerId);return `<div class="record"><div><b>${esc(o.description)}</b><small>${esc(c?.name||"Customer record unavailable")} · Due: ${esc(o.due||"Not set")}</small><span class="status">${esc(o.status)}</span></div><div class="actions"><button class="secondary" onclick="editOrder('${esc(o.id)}')">Edit</button><button class="danger" onclick="deleteOrder('${esc(o.id)}')">Delete</button></div></div>`}).join("")||"No orders yet."}
