@@ -19,14 +19,14 @@ main{padding:16px 13px 90px}.welcome{display:flex;justify-content:space-between;
 .section{display:none}.section.active{display:block}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.field{min-width:0}label{display:block;color:#5d7372;font-size:12px;font-weight:650;margin-bottom:4px}input,select{width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;background:white;font:14px system-ui;color:#193638}.measure-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 12px}.measure{display:flex;align-items:center;gap:7px;border-bottom:1px dotted #dce5ec;padding:5px 0}.measure span{flex:1;font-size:12px}.measure input{width:82px;padding:7px}
 .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.record{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid var(--line);padding:11px;border-radius:11px;margin-top:8px}.record small{display:block;color:var(--muted);font-size:11px}.record .actions{display:flex;gap:5px;flex-wrap:wrap}.record .actions button{font-size:11px;padding:7px 8px}.pill{display:inline-block;background:#e5f6ed;color:#176c43;padding:3px 8px;border-radius:20px;font-size:11px}.note{font-size:12px;color:var(--muted)}.status{font-size:11px;border-radius:20px;padding:4px 8px;background:#edf5f4;color:#31605d}
 .bottom{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:5}.bottom button{border:0;background:transparent;color:#66807e;font-size:11px;padding:5px 8px}.bottom button b{display:block;font-size:18px;font-weight:500}.bottom button.active{color:var(--teal);font-weight:800}
-.hidden{display:none!important}
+.hidden{display:none!important}.logo-preview{width:92px;height:92px;object-fit:contain;border:1px dashed var(--line);border-radius:14px;background:#f8fbfb;padding:6px}.logo-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 @media(min-width:700px){.stats{grid-template-columns:repeat(4,1fr)}.actions-grid{grid-template-columns:repeat(3,1fr)}.grid{grid-template-columns:repeat(4,1fr)}.measure-grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:420px){.card{padding:12px}.record{align-items:flex-start;flex-direction:column}.record .actions{width:100%}}
 @media print{header,.bottom,.toolbar,.tabs,.actions,#recordsCard,.no-print{display:none!important}.section{display:block!important}body{background:#fff}}
 </style>
 </head>
 <body>
-<header><div class="head"><img class="logo" src="verdanex-logo.jpg" alt="VERDANEX GLOBAL"><div><h1>TAILOR PRO</h1><p>by VERDANEX GLOBAL · Measure · Manage · Grow</p></div></div></header>
+<header><div class="head"><img class="logo" id="brandLogo" src="verdanex-logo.jpg" alt="Business logo"><div><h1>TAILOR PRO</h1><p>by VERDANEX GLOBAL · Measure · Manage · Grow</p></div></div></header>
 <main>
 <section id="homePage" class="page">
 <div class="welcome"><div><h2>Welcome back!</h2><p>Your tailoring business at a glance.</p></div><span class="pill">Business dashboard</span></div>
@@ -70,6 +70,57 @@ main{padding:16px 13px 90px}.welcome{display:flex;justify-content:space-between;
 
 <section id="ordersPage" class="page hidden">
 <div class="welcome"><div><h2>Order management</h2><p>Track the progress of each customer's garment order.</p></div></div>
+<div class="card"><h2 class="section-title">Add or update order status</h2><div class="grid">
+<div class="field"><label>Customer</label><select id="orderCustomer"><option value="">Select customer</option></select></div>
+<div class="field"><label>Garment / order description</label><input id="orderDescription" placeholder="e.g. Two-piece suit"></div>
+<div class="field"><label>Due date</label><input id="orderDue" type="date"></div>
+<div class="field"><label>Order status</label><select id="orderStatus"><option>New</option><option>Cutting</option><option>Sewing</option><option>Finishing</option><option>Ready for collection</option><option>Collected</option></select></div>
+</div><div class="toolbar"><button id="saveOrder">Save order</button></div><p class="note">Orders are saved on this device and linked to a customer record.</p></div>
+<div class="card"><h2 class="section-title">Orders</h2><div id="ordersList" class="note">No orders yet.</div></div>
+</section>
+
+<section id="reportsPage" class="page hidden">
+<div class="welcome"><div><h2>Business reports</h2><p>A summary based on your saved customer records.</p></div></div>
+<div class="stats">
+<div class="stat"><small>Customers</small><strong id="reportCustomers">0</strong></div>
+<div class="stat"><small>Sales value</small><strong id="reportSales">GHS 0.00</strong></div>
+<div class="stat"><small>Advance received</small><strong id="reportPaid">GHS 0.00</strong></div>
+<div class="stat"><small>Balance due</small><strong id="reportDue">GHS 0.00</strong></div>
+</div>
+<div class="card"><h2 class="section-title">Financial summary</h2><p id="reportSummary" class="note">Save customer charges and advance payments to see your summary.</p></div>
+</section>
+
+<section id="settingsPage" class="page hidden">
+<div class="welcome"><div><h2>Settings</h2><p>Business information and data tools.</p></div></div>
+<div class="card"><h2 class="section-title">Business profile</h2><div class="grid">
+<div class="field"><label>Business name</label><input id="businessName" value="VERDANEX GLOBAL"></div>
+<div class="field"><label>App name</label><input value="Tailor Pro" readonly></div>
+</div><h3 style="font-size:14px;margin:16px 0 8px;color:var(--navy)">Business logo</h3><div class="logo-actions"><img id="logoPreview" class="logo-preview" src="verdanex-logo.jpg" alt="Logo preview"><div><input id="logoUpload" type="file" accept="image/png,image/jpeg,image/webp" hidden><button type="button" id="chooseLogo">Upload logo</button> <button type="button" id="removeLogo" class="secondary">Remove logo</button><p class="note">Choose a PNG, JPG or WebP image. Your logo is saved on this device.</p></div></div><div class="toolbar"><button id="saveSettings">Save settings</button></div><p class="note">Business name is used on the app dashboard. Your uploaded logo appears in the app header.</p></div>
+<div class="card"><h2 class="section-title">Data management</h2><p class="note">Your records are stored in this browser on this device. Export a backup regularly before clearing browser data or changing devices.</p><div class="toolbar"><button id="settingsExport" class="secondary">Export customer backup</button></div></div>
+</section>
+</main>
+<nav class="bottom no-print">
+<button class="active" data-page="home"><b>⌂</b>Home</button>
+<button data-page="customers"><b>♙</b>Customers</button>
+<button data-page="orders"><b>▣</b>Orders</button>
+<button data-page="reports"><b>▥</b>Reports</button>
+<button data-page="settings"><b>⚙</b>Settings</button>
+</nav>
+<script>
+const fields={ladies:["Bust","Waist","Hip","Shoulder","Across Back","Across Chest","Shoulder to Nipple","Nipple to Nipple","Shoulder to Under Bust","Shoulder to Waist","Shoulder to Hip","Blouse Length","Kaba Length","Hip Depth","Skirt Length","Sleeve Length","Slit Length","Around Arm","Dress Length"],suit:["Length","1/2 Back","Sleeve","Around Arm","1/2 Chest","1/2 Natural Waist","Shoulder","Seam","Chest with Sleeve"],trousers:["Waist","Length","Thighs","Bass","Seat","Knee","Flap"],shirt:["Length","Back","Sleeve","Collar","Chest","Around Arm","Cuff"]};
+const $=id=>document.getElementById(id);let current=null,editingOrder=null;
+for(const [g,names] of Object.entries(fields))for(const n of names){const l=document.createElement("label");l.className="measure";const s=document.createElement("span");s.textContent=n;const i=document.createElement("input");i.placeholder="—";i.dataset.group=g;i.dataset.name=n;l.append(s,i);$(g+"Fields").append(l)}
+const get=()=>JSON.parse(localStorage.getItem("tpRecords")||"[]"),put=a=>{localStorage.setItem("tpRecords",JSON.stringify(a));render();updateDashboard()};
+const getOrders=()=>JSON.parse(localStorage.getItem("tpOrders")||"[]"),putOrders=a=>{localStorage.setItem("tpOrders",JSON.stringify(a));renderOrders();updateDashboard()};
+function calc(){$("balance").value=((Number($("charge").value)||0)-(Number($("advance").value)||0)).toFixed(2)}$("charge").oninput=$("advance").oninput=calc;
+function clearForm(){current=null;["name","phone","charge","advance"].forEach(x=>$(x).value="");$("date").value=new Date().toISOString().slice(0,10);$("currency").value="GHS";$("unit").value="in";document.querySelectorAll("[data-group]").forEach(x=>x.value="");calc();$("save").textContent="Save customer"}
+function collect(){let m={};document.querySelectorAll("[data-group]").forEach(x=>{m[x.dataset.group]??={};m[x.dataset.group][x.dataset.name]=x.value});return{id:current||String(Date.now()),name:$("name").value.trim(),phone:$("phone").value,date:$("date").value,currency:$("currency").value,unit:$("unit").value,charge:$("charge").value,advance:$("advance").value,balance:$("balance").value,measurements:m}}
+$("save").onclick=()=>{let d=collect();if(!d.name){alert("Enter customer name first.");return}if(Number(d.advance)>Number(d.charge)){alert("Advance cannot be greater than the total charge.");return}let a=get(),i=a.findIndex(x=>x.id===d.id);if(i<0)a.unshift(d);else a[i]=d;put(a);current=d.id;$("save").textContent="Update customer";alert("Record saved on this device.")};
+function openRecord(d){showPage("customers");current=d.id;$("name").value=d.name;$("phone").value=d.phone;$("date").value=d.date;$("currency").value=d.currency||"GHS";$("unit").value=d.unit||"in";$("charge").value=d.charge;$("advance").value=d.advance;calc();document.querySelectorAll("[data-group]").forEach(x=>x.value=d.measurements?.[x.dataset.group]?.[x.dataset.name]||"");$("save").textContent="Update customer";window.scrollTo({top:0,behavior:"smooth"})}
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function money(d,v){return `${esc(d.currency||"GHS")} ${Number(v||0).toFixed(2)}`}
+function documentText(d,type){const isInvoice=type==="invoice",title=isInvoice?"INVOICE":"PAYMENT RECEIPT",number=(isInvoice?"INV-":"RCT-")+String(d.id).replace(/[^a-zA-Z0-9]/g,"").slice(-12),paid=Number(d.advance||0),charge=Number(d.charge||0),balance=Number(d.balance||Math.max(0,charge-paid));const rows=isInvoice?`<tr><td>Tailoring service / garment order</td><td>${money(d,charge)}</td></tr>`:`<tr><td>Payment received</td><td>${money(d,paid)}</td></tr>`;const measureRows=Object.entries(d.measurements||{}).map(([group,items])=>{const filled=Object.entries(items||{}).filter(([,v])=>String(v??"").trim()!=="");if(!filled.length)return "";return `<h3>${esc(({ladies:"Ladies",suit:"Men's suit / coat",trousers:"Trousers / shorts",shirt:"Shirt / long sleeve"})[group]||group)}</h3><p>${filled.map(([k,v])=>`${esc(k)}: <b>${esc(v)} ${esc(d.unit||"in")}</b>`).join(" · ")}</p>`}).join("");const bodyText=["VERDANEX GLOBAL — TAILOR PRO",title,`Document: ${number}`,`Date: ${d.date||""}`,`Customer: ${d.name||""}`,`Telephone: ${d.phone||""}`,isInvoice?`Total charge: ${money(d,charge)}`:`Amount received: ${money(d,paid)}`,`Advance paid: ${money(d,paid)}`,`Balance due: ${money(d,balance)}`].join("\n");return{number,title,bodyText,html:`<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title><style>body{font:15px Arial;color:#183;background:#f2f7f7;margin:0}.paper{max-width:760px;margin:20px auto;background:white;padding:25px}h1{color:#047871}.controls{text-align:center;padding:15px}button{padding:12px;background:#047871;color:white;border:0;border-radius:8px}table{width:100%;border-collapse:collapse}td,th{padding:12px;border-bottom:1px solid #ddd;text-align:left}.total{text-align:right;font-weight:bold;margin-top:20px}@media print{.controls{display:none}.paper{margin:0}}</style></head><body><div class="controls"><button onclick="print()">Print / Save PDF</button> <button onclick="shareDoc()">Share</button></div><article class="paper"><h1>VERDANEX GLOBAL · TAILOR PRO</h1><h2>${title}</h2><p><b>${number}</b> · ${esc(d.date||"")}</p><p>Customer: ${esc(d.name)}<br>Telephone: ${esc(d.phone||"—")}</p><table><tr><th>Description</th><th>Amount</th></tr>${rows}</table><div class="total">Advance paid: ${money(d,paid)}<br>Balance due: ${money(d,balance)}</div>${isInvoice?`<h3>Measurement summary</h3>${measureRows}`:""}<p>Thank you for choosing VERDANEX GLOBAL.</p></article><script>const shareText=${JSON.stringify(bodyText)};async function shareDoc(){try{if(navigator.share)await navigator.share({title:${JSON.stringify(title+" "+number)},text:shareText});else{await navigator.clipboard.writeText(shareText);alert("Document details copied.")}}catch(e){if(e.name!=="AbortError")alert("Use Print / Save PDF to create a shareable document.")}}<\/script></body></html>`}}
+function showDocument(d,type){if(type==="receipt"&&Number(d.advance||0)<=0){alert("No advance payment is recorded. Enter an advance amount and save first.");return}const tomer's garment order.</p></div></div>
 <div class="card"><h2 class="section-title">Add or update order status</h2><div class="grid">
 <div class="field"><label>Customer</label><select id="orderCustomer"><option value="">Select customer</option></select></div>
 <div class="field"><label>Garment / order description</label><input id="orderDescription" placeholder="e.g. Two-piece suit"></div>
