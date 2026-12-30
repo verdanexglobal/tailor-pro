@@ -2,6 +2,7 @@
   "name": "Tailor Pro by VERDANEX GLOBAL",
   "short_name": "Tailor Pro",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#f3f6fa",
   "theme_color": "#047871",
@@ -12,5 +13,19 @@
   "categories": [
     "business",
     "productivity"
+  ],
+  "icons": [
+    {
+      "src": "./tailor-pro-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./tailor-pro-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
   ]
 }
