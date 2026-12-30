@@ -137,5 +137,5 @@ document.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>show(b.dataset
 function buildMeasurements(){const root=$("measurementFields");root.innerHTML="";Object.entries(measureSets).forEach(([group,names])=>{const box=document.createElement("div");box.dataset.measureGroup=group;box.className=group===activeMeasure?"":"hidden";const grid=document.createElement("div");grid.className="measure-grid";names.forEach(name=>{const f=document.createElement("div");f.className="field";f.innerHTML=`<label>${safe(name)}</label><input data-group="${group}" data-name="${safe(name)}" placeholder="—">`;grid.append(f)});box.append(grid);root.append(box)})}
 buildMeasurements();
 document.querySelectorAll("[data-mtab]").forEach(b=>b.onclick=()=>{activeMeasure=b.dataset.mtab;document.querySelectorAll("[data-mtab]").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll("[data-measure-group]").forEach(x=>x.classList.toggle("hidden",x.dataset.measureGroup!==activeMeasure))});
-function calcBalance(){$("cBalance").value=(Math.max(0,(Number($("cCharge").value)||0)-(Number($("cAdvance").value)||0))).toFixed(2)}
-$("cCharge").oninput=$("c
+$("cDate").value=new Date().toISOString().slice(0,10);
+refresh();
